@@ -280,64 +280,35 @@
     evaluateResult(totalCs, formatted);
   }
 
-  function getExpiryWarningText(days = 3) {
-    const expiryDate = new Date();
-    expiryDate.setDate(expiryDate.getDate() + days);
-    const formattedDate = expiryDate.toLocaleDateString('id-ID', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
-    return `⚠ Berlaku sampai ${days} hari ke depan (hingga ${formattedDate})`;
-  }
-
   function evaluateResult(totalCs, formatted) {
     resultCard.classList.remove('tier-jackpot', 'tier-near', 'tier-merch', 'tier-miss');
     ledDisplay.classList.remove('is-jackpot', 'is-near', 'is-merch', 'is-miss');
     resultTime.textContent = formatted;
-    prizeExpiry.textContent = getExpiryWarningText(3);
+    prizeExpiry.textContent = '';
+    prizeExpiry.classList.add('hidden');
 
     if (totalCs === 1000) {
-      // Tepat 10.00 -> Diskon 1 Juta
+      // Tepat 10.00 -> Bebas memilih hadiah
       resultCard.classList.add('tier-jackpot');
       ledDisplay.classList.add('is-jackpot');
       resultBadge.textContent = 'JACKPOT! TEPAT 10.00!';
-      resultTitle.textContent = 'Luar Biasa! Kamu Tepat 10.00 Detik!';
+      resultTitle.textContent = 'Selamat, anda boleh bebas memilih hadiah';
       prizeBox.classList.remove('hidden');
       prizeLabel.textContent = 'HADIAH UTAMA';
-      prizeName.textContent = 'Diskon Rp 1.000.000';
+      prizeName.textContent = 'Bebas Memilih Hadiah';
       playJackpotSound();
       launchConfetti();
-    } else if ((totalCs >= 990 && totalCs <= 999) || (totalCs >= 1001 && totalCs <= 1005)) {
-      // 09.90 - 09.99 atau 10.01 - 10.05 -> Diskon 700rb
-      resultCard.classList.add('tier-near');
-      ledDisplay.classList.add('is-near');
-      resultBadge.textContent = 'SUPER DEKAT!';
-      resultTitle.textContent = 'Selamat! Kamu Dapat Hadiah Diskon!';
-      prizeBox.classList.remove('hidden');
-      prizeLabel.textContent = 'HADIAH DISKON';
-      prizeName.textContent = 'Diskon Rp 700.000';
-      playNearSound();
-    } else if ((totalCs >= 980 && totalCs <= 989) || (totalCs >= 1006 && totalCs <= 1010)) {
-      // 09.80 - 09.89 atau 10.06 - 10.10 -> Diskon 500rb
-      resultCard.classList.add('tier-near');
-      ledDisplay.classList.add('is-near');
-      resultBadge.textContent = 'MANTAP!';
-      resultTitle.textContent = 'Selamat! Kamu Dapat Hadiah Diskon!';
-      prizeBox.classList.remove('hidden');
-      prizeLabel.textContent = 'HADIAH DISKON';
-      prizeName.textContent = 'Diskon Rp 500.000';
-      playNearSound();
     } else if (totalCs >= 1) {
-      // Sisanya (0.01 - 09.79 dan 10.11+) -> Exclusive English 1 Merchandise
-      resultCard.classList.add('tier-merch');
-      ledDisplay.classList.add('is-merch');
-      resultBadge.textContent = 'DAPAT MERCHANDISE!';
-      resultTitle.textContent = 'Selamat! Kamu Dapat Merchandise!';
-      prizeBox.classList.remove('hidden');
-      prizeLabel.textContent = 'HADIAH MERCHANDISE';
-      prizeName.textContent = 'Exclusive English 1 Merchandise';
-      playNearSound();
+      // Selain tepat 10.00 -> Belum beruntung
+      resultCard.classList.add('tier-miss');
+      ledDisplay.classList.add('is-miss');
+      resultBadge.textContent = 'BELUM TEPAT!';
+      resultTitle.textContent =
+        Math.abs(totalCs - 1000) <= 20
+          ? 'Nyaris! Harus tepat di 10.00 untuk dapat hadiah!'
+          : 'Belum tepat 10.00! Coba lagi yuk!';
+      prizeBox.classList.add('hidden');
+      playMissSound();
     } else {
       // 0.00 -> Belum Beruntung
       resultCard.classList.add('tier-miss');
