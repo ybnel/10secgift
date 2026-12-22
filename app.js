@@ -293,20 +293,19 @@
       ledDisplay.classList.add('is-jackpot');
       resultBadge.textContent = 'JACKPOT! TEPAT 10.00!';
       resultTitle.textContent = 'Selamat, anda boleh bebas memilih hadiah';
+      resultTitle.classList.remove('hidden');
       prizeBox.classList.remove('hidden');
       prizeLabel.textContent = 'HADIAH UTAMA';
       prizeName.textContent = 'Bebas Memilih Hadiah';
       playJackpotSound();
       launchConfetti();
     } else if (totalCs >= 1) {
-      // Selain tepat 10.00 -> Belum beruntung
+      // Selain tepat 10.00 -> Belum beruntung (tanpa teks resultTitle)
       resultCard.classList.add('tier-miss');
       ledDisplay.classList.add('is-miss');
       resultBadge.textContent = 'BELUM TEPAT!';
-      resultTitle.textContent =
-        Math.abs(totalCs - 1000) <= 20
-          ? 'Nyaris! Harus tepat di 10.00 untuk dapat hadiah!'
-          : 'Belum tepat 10.00! Coba lagi yuk!';
+      resultTitle.textContent = '';
+      resultTitle.classList.add('hidden');
       prizeBox.classList.add('hidden');
       playMissSound();
     } else {
@@ -315,6 +314,7 @@
       ledDisplay.classList.add('is-miss');
       resultBadge.textContent = 'BELUM BERUNTUNG';
       resultTitle.textContent = 'Timer Belum Berjalan! Coba Lagi Yuk!';
+      resultTitle.classList.remove('hidden');
       prizeBox.classList.add('hidden');
       playMissSound();
     }

@@ -403,6 +403,10 @@ html, body {
 .tier-merch .result-time { color: #0284c7; }
 .tier-miss .result-time { color: var(--red); }
 
+.result-time:has(+ .result-title.hidden) {
+  margin-bottom: 22px;
+}
+
 .result-title {
   font-size: clamp(1.25rem, 2.5vw, 1.55rem);
   font-weight: 700;
